@@ -5,5 +5,5 @@ import org.springframework.stereotype.Repository;
 import ru.sber.riskservice.entity.RiskProfile;
 
 @Repository
-public interface CreditHistoryRepository extends JpaRepository<RiskProfile, String> {
+public interface RiskProfileRepository extends JpaRepository<RiskProfile, String> {
 }
