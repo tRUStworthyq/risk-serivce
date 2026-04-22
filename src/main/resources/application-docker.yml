@@ -1,0 +1,19 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres-risk:5432/risk_db
+    username: risk_user
+    password: risk_pass
+  jpa:
+    hibernate:
+      ddl-auto: validate
+app:
+  kafka:
+    bootstrap-servers: kafka:9092
+
+server:
+  port: 8080
+
+logging:
+  logstash:
+    encoder:
+      destination: "logstash:5000"
