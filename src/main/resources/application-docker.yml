@@ -1,8 +1,12 @@
 spring:
+  flyway:
+    table: flyway_schema_history_risk
+    baseline-on-migrate: true
+    baseline-version: 0
   datasource:
-    url: jdbc:postgresql://postgres-risk:5432/risk_db
-    username: risk_user
-    password: risk_pass
+    url: jdbc:postgresql://postgres-deal:5432/deal_db
+    username: deal_user
+    password: deal_pass
   jpa:
     hibernate:
       ddl-auto: validate
@@ -12,6 +16,11 @@ app:
 
 server:
   port: 8080
+
+management:
+  zipkin:
+    tracing:
+      endpoint: http://jaeger:14268/api/traces
 
 logging:
   logstash:

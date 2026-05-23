@@ -41,6 +41,7 @@ public class KafkaConfig {
                 new ConcurrentKafkaListenerContainerFactory<>();
         factory.setConsumerFactory(requestConsumerFactory());
         factory.setReplyTemplate(riskResponseKafkaTemplate());
+        factory.setConcurrency(3);
         return factory;
     }
 

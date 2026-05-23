@@ -2,10 +2,16 @@ spring:
   application:
     name: risk-service
   datasource:
-    url: jdbc:postgresql://localhost:5432/risk_db
-    username: risk_user
-    password: risk_pass
+    url: jdbc:postgresql://localhost:5432/deal_db
+    username: deal_user
+    password: deal_pass
     driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 2
+  threads:
+    virtual:
+      enabled: true
   jpa:
     hibernate:
       ddl-auto: validate
@@ -15,6 +21,7 @@ spring:
         dialect: org.hibernate.dialect.PostgreSQLDialect
   flyway:
     enabled: true
+    table: flyway_schema_history_risk
 app:
   kafka:
     bootstrap-servers: localhost:9092
@@ -24,6 +31,26 @@ app:
 
 server:
   port: 8081
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus,metrics
+  prometheus:
+    metrics:
+      export:
+        enabled: true
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+  tracing:
+    sampling:
+      probability: 1.0
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
 
 logging:
   level:

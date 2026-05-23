@@ -2,11 +2,16 @@ package ru.sber.riskservice.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
+import org.hibernate.annotations.Immutable;
+import org.hibernate.annotations.Subselect;
+import org.hibernate.annotations.Synchronize;
 import ru.sber.riskservice.entity.converter.CreditHistoryConverter;
 import ru.sber.riskservice.entity.enums.CreditHistory;
 
 @Entity
-@Table(name = "risk_profile")
+@Immutable
+@Subselect("SELECT inn, credit_history FROM vw_risk_profile")
+@Synchronize("risk_profile")
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
